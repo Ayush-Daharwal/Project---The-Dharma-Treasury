@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('../assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -103,6 +103,21 @@
     footer a:hover {
       text-decoration: underline;
     }
+    .home-btn {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(215, 146, 54, 0.3);
+    }
+    .home-btn:hover {
+      background: linear-gradient(90deg, #b8741d 60%, #d79236 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(215, 146, 54, 0.4);
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -110,9 +125,7 @@
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth" id="authSection">
-      <a href="../home.html">Home</a>
-      <a href="../login.html">Login</a>
-      <a href="../register.html">Register</a>
+      <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
     </div>
   </header>
   <main class="main">
@@ -154,16 +167,14 @@
       if (currentUser) {
         // User is logged in
         authSection.innerHTML = `
-          <a href="../home.html">Home</a>
+          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
           <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
           <a href="#" onclick="logout()">Logout</a>
         `;
       } else {
         // User is not logged in
         authSection.innerHTML = `
-          <a href="../home.html">Home</a>
-          <a href="../login.html">Login</a>
-          <a href="../register.html">Register</a>
+          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
         `;
       }
     }
