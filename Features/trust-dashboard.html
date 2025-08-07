@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trust Transparency Dashboard - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: #fff9ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px #e3b02233;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      border: 1.5px solid #e3b022;
+      min-width: 220px;
+    }
+    .stat-card h2 {
+      color: #b8741d;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+    .stat-card p {
+      font-size: 1.1rem;
+      color: #4b3515;
+    }
+    .chart {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 2rem auto;
+      background: #fff9ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px #e3b02233;
+      padding: 1.2rem;
+      border: 1.5px solid #e3b022;
+    }
+    .chart-title {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .dashboard-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="../home.html">Home</a>
+      <a href="../login.html">Login</a>
+      <a href="../register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <span class="dashboard-icon"><i class="fas fa-chart-line"></i></span>
+    <h1>Trust Transparency Dashboard</h1>
+    <div class="dashboard">
+      <div class="stat-card">
+        <h2>₹9,80,000</h2>
+        <p>Total Donations</p>
+      </div>
+      <div class="stat-card">
+        <h2>₹7,20,000</h2>
+        <p>Funds Utilized</p>
+      </div>
+      <div class="stat-card">
+        <h2>₹2,60,000</h2>
+        <p>Funds Remaining</p>
+      </div>
+    </div>
+    <div class="chart">
+      <div class="chart-title">Fund Utilization</div>
+      <canvas id="fundChart"></canvas>
+    </div>
+    <div class="chart">
+      <div class="chart-title">Monthly Donations</div>
+      <canvas id="donationChart"></canvas>
+    </div>
+  </main>
+  <footer>
+    <a href="../home.html">Home</a>
+    <a href="donation.html">Donate</a>
+    <a href="view-temples.html">Temples</a>
+    <a href="library.html">Library</a>
+    <a href="volunteer.html">Volunteer</a>
+  </footer>
+  <script>
+    // Fund Utilization Pie Chart
+    new Chart(document.getElementById('fundChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Utilized', 'Remaining'],
+        datasets: [{
+          data: [720000, 260000],
+          backgroundColor: ['#d79236', '#e3b022'],
+        }]
+      },
+      options: {
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+    // Monthly Donations Bar Chart
+    new Chart(document.getElementById('donationChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+        datasets: [{
+          label: 'Donations (INR)',
+          data: [120000, 150000, 180000, 250000, 280000],
+          backgroundColor: '#d79236',
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .categories button {
+      background: #d79236;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .categories button:hover {
+      background: #b8741d;
+    }
+    .book-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .book-card {
+      background: #fff9ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px #e3b02233;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1.5px solid #e3b022;
+    }
+    .book-card img {
+      width: 100%;
+      max-width: 120px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 2px solid #d79236;
+    }
+    .book-card h3 {
+      color: #b8741d;
+      margin-bottom: 0.5rem;
+    }
+    .book-card p {
+      font-size: 0.98rem;
+      color: #4b3515;
+    }
+    .book-card .author {
+      font-size: 0.9rem;
+      color: #8b5c2c;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="../home.html">Home</a>
+      <a href="../login.html">Login</a>
+      <a href="../register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <h1><i class="fas fa-book-open"></i> JNĀNA–KOSHA: Indian Heritage Library</h1>
+    <div class="categories">
+      <button>Vedas</button>
+      <button>Epics</button>
+      <button>Philosophy</button>
+      <button>Culture</button>
+      <button>Modern</button>
+    </div>
+    <div class="book-list">
+      <div class="book-card">
+        <img src="../images/rigveda.jpg" alt="Rigveda" />
+        <h3>Rigveda</h3>
+        <div class="author">Sanskrit, Ancient India</div>
+        <p>The oldest of the four Vedas, a collection of hymns and spiritual knowledge.</p>
+      </div>
+      <div class="book-card">
+        <img src="../images/ramayana.jpg" alt="Ramayana" />
+        <h3>Ramayana</h3>
+        <div class="author">Valmiki</div>
+        <p>The epic tale of Lord Rama, Sita, and the triumph of dharma over adharma.</p>
+      </div>
+      <div class="book-card">
+        <img src="../images/bhagavadgita.jpg" alt="Bhagavad Gita" />
+        <h3>Bhagavad Gita</h3>
+        <div class="author">Vyasa</div>
+        <p>The spiritual discourse between Krishna and Arjuna, a guide to life and duty.</p>
+      </div>
+      <!-- Add more books as needed -->
+    </div>
+  </main>
+  <footer>
+    <a href="../home.html">Home</a>
+    <a href="donation.html">Donate</a>
+    <a href="view-temples.html">Temples</a>
+    <a href="trust-dashboard.html">Dashboard</a>
+    <a href="volunteer.html">Volunteer</a>
+  </footer>
+</body>
+</html>

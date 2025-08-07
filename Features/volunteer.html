@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer/Seva Registration - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 600px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input, select, textarea {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .seva-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    .note {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="../home.html">Home</a>
+      <a href="../login.html">Login</a>
+      <a href="../register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <span class="seva-icon"><i class="fas fa-hands-helping"></i></span>
+    <h1>Volunteer/Seva Registration</h1>
+    <div class="note">"सेवा परमो धर्मः"<br>Service is the highest duty</div>
+    <form>
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required placeholder="Enter your full name" />
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required placeholder="example@domain.com" />
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" required placeholder="Enter your contact number" />
+      <label for="seva">Type of Seva</label>
+      <select id="seva" required>
+        <option value="">-- Select Seva --</option>
+        <option value="cleaning">Temple Cleaning</option>
+        <option value="annadan">Annadan (Food Service)</option>
+        <option value="puja">Puja Assistance</option>
+        <option value="teaching">Teaching/Workshops</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="message">Message (optional)</label>
+      <textarea id="message" rows="3" placeholder="Your motivation or message..."></textarea>
+      <button type="submit">Register for Seva</button>
+    </form>
+  </main>
+  <footer>
+    <a href="../home.html">Home</a>
+    <a href="donation.html">Donate</a>
+    <a href="view-temples.html">Temples</a>
+    <a href="library.html">Library</a>
+    <a href="trust-dashboard.html">Dashboard</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Temples - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .search-bar input {
+      width: 300px;
+      padding: 0.7rem;
+      border-radius: 8px 0 0 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    .search-bar button {
+      padding: 0.7rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      border: 1px solid #d79236;
+      background: #d79236;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .temple-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .temple-card {
+      background: #fff9ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px #e3b02233;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1.5px solid #e3b022;
+    }
+    .temple-card img {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 2px solid #d79236;
+    }
+    .temple-card h3 {
+      color: #b8741d;
+      margin-bottom: 0.5rem;
+    }
+    .temple-card p {
+      font-size: 0.98rem;
+      color: #4b3515;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="../home.html">Home</a>
+      <a href="../login.html">Login</a>
+      <a href="../register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <h1><i class="fas fa-gopuram"></i> Temples of India</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Search temples..." id="templeSearch" />
+      <button onclick="alert('Search functionality coming soon!')"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="temple-list">
+      <div class="temple-card">
+        <img src="../images/rammandir.jpg" alt="Ram Mandir, Ayodhya" />
+        <h3>Ram Mandir, Ayodhya</h3>
+        <p>The birthplace of Lord Rama, a grand temple of devotion and history.</p>
+      </div>
+      <div class="temple-card">
+        <img src="../images/kedarnath.jpg" alt="Kedarnath" />
+        <h3>Kedarnath</h3>
+        <p>One of the holiest shrines dedicated to Lord Shiva, nestled in the Himalayas.</p>
+      </div>
+      <div class="temple-card">
+        <img src="../images/somnath.jpg" alt="Somnath" />
+        <h3>Somnath</h3>
+        <p>The eternal shrine, first among the twelve Jyotirlinga shrines of Shiva.</p>
+      </div>
+      <!-- Add more temples as needed -->
+    </div>
+  </main>
+  <footer>
+    <a href="../home.html">Home</a>
+    <a href="donation.html">Donate</a>
+    <a href="library.html">Library</a>
+    <a href="trust-dashboard.html">Dashboard</a>
+    <a href="volunteer.html">Volunteer</a>
+  </footer>
+</body>
+</html>

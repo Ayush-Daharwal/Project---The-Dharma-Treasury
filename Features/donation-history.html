@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation History - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('../vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff9ed;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    th, td {
+      padding: 0.9rem 0.7rem;
+      border-bottom: 1px solid #e3b02244;
+      text-align: left;
+    }
+    th {
+      background: #e3b022;
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .history-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    .no-history {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-top: 2rem;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="../home.html">Home</a>
+      <a href="../login.html">Login</a>
+      <a href="../register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <span class="history-icon"><i class="fas fa-history"></i></span>
+    <h1>Donation History</h1>
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Temple</th>
+        <th>Amount (INR)</th>
+        <th>Message</th>
+      </tr>
+      <tr>
+        <td>2024-05-01</td>
+        <td>Ram Mandir, Ayodhya</td>
+        <td>5000</td>
+        <td>Jai Shri Ram!</td>
+      </tr>
+      <tr>
+        <td>2024-04-15</td>
+        <td>Kedarnath</td>
+        <td>2500</td>
+        <td>Har Har Mahadev!</td>
+      </tr>
+      <tr>
+        <td>2024-03-10</td>
+        <td>Somnath</td>
+        <td>1500</td>
+        <td>Om Namah Shivaya</td>
+      </tr>
+      <!-- More rows as needed -->
+    </table>
+    <div class="no-history">For more details, please login to your account.</div>
+  </main>
+  <footer>
+    <a href="../home.html">Home</a>
+    <a href="donation.html">Donate</a>
+    <a href="view-temples.html">Temples</a>
+    <a href="library.html">Library</a>
+    <a href="trust-dashboard.html">Dashboard</a>
+    <a href="volunteer.html">Volunteer</a>
+  </footer>
+</body>
+</html>
