@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 400px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .login-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    .note {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .register-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .register-link a {
+      color: #d79236;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+    .error {
+      color: #d32f2f;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="home.html">Home</a>
+      <a href="register.html">Register</a>
+    </div>
+  </header>
+  <main class="main">
+    <span class="login-icon"><i class="fas fa-sign-in-alt"></i></span>
+    <h1>Login to VedX</h1>
+    <div class="note">"स्वागतं ते"<br>Welcome back</div>
+    <form id="loginForm">
+      <label for="username">Username (Full Name) *</label>
+      <input type="text" id="username" required placeholder="Enter your full name" />
+      
+      <label for="password">Password *</label>
+      <input type="password" id="password" required placeholder="Enter your password" />
+      
+      <div class="error" id="loginError"></div>
+      
+      <button type="submit">Login</button>
+    </form>
+    <div class="register-link">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      
+      // Clear previous errors
+      document.getElementById('loginError').textContent = '';
+      
+      // Get users from localStorage
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      // Find user
+      const user = users.find(u => u.name === username);
+      
+      if (!user) {
+        document.getElementById('loginError').textContent = 'User not found. Please check your username or register.';
+        return;
+      }
+      
+      if (user.password !== password) {
+        document.getElementById('loginError').textContent = 'Incorrect password. Please try again.';
+        return;
+      }
+      
+      // Login successful
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      alert('Login successful! Welcome back to VedX!');
+      window.location.href = 'home.html';
+    });
+  </script>
+</body>
+</html>

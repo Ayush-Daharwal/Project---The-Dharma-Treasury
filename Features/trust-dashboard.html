@@ -109,7 +109,7 @@
 <body>
   <header>
     <div class="logo">TEAM VedX</div>
-    <div class="auth">
+    <div class="auth" id="authSection">
       <a href="../home.html">Home</a>
       <a href="../login.html">Login</a>
       <a href="../register.html">Register</a>
@@ -142,13 +142,42 @@
     </div>
   </main>
   <footer>
-    <a href="../home.html">Home</a>
-    <a href="donation.html">Donate</a>
-    <a href="view-temples.html">Temples</a>
-    <a href="library.html">Library</a>
-    <a href="volunteer.html">Volunteer</a>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
   </footer>
+
   <script>
+    // Check if user is logged in
+    function checkAuthStatus() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const authSection = document.getElementById('authSection');
+      
+      if (currentUser) {
+        // User is logged in
+        authSection.innerHTML = `
+          <a href="../home.html">Home</a>
+          <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
+          <a href="#" onclick="logout()">Logout</a>
+        `;
+      } else {
+        // User is not logged in
+        authSection.innerHTML = `
+          <a href="../home.html">Home</a>
+          <a href="../login.html">Login</a>
+          <a href="../register.html">Register</a>
+        `;
+      }
+    }
+    
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      alert('Logged out successfully!');
+      window.location.href = '../home.html';
+    }
+    
+    // Check auth status when page loads
+    checkAuthStatus();
+    
     // Fund Utilization Pie Chart
     new Chart(document.getElementById('fundChart'), {
       type: 'pie',

@@ -171,7 +171,7 @@
 <body>
   <header>
     <div class="logo">TEAM VedX</div>
-    <div class="auth">
+    <div class="auth" id="authSection">
       <a href="login.html">Login</a>
       <a href="register.html">Register</a>
     </div>
@@ -231,12 +231,39 @@
   </div>
 
   <footer>
-    <a href="index.html">Home</a>
-    <a href="features/donation.html">Donate</a>
-    <a href="features/view-temples.html">Temples</a>
-    <a href="features/library.html">Library</a>
-    <a href="features/trust-dashboard.html">Dashboard</a>
-    <a href="features/volunteer.html">Volunteer</a>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
   </footer>
+
+  <script>
+    // Check if user is logged in
+    function checkAuthStatus() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const authSection = document.getElementById('authSection');
+      
+      if (currentUser) {
+        // User is logged in
+        authSection.innerHTML = `
+          <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
+          <a href="#" onclick="logout()">Logout</a>
+        `;
+      } else {
+        // User is not logged in
+        authSection.innerHTML = `
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        `;
+      }
+    }
+    
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      alert('Logged out successfully!');
+      window.location.reload();
+    }
+    
+    // Check auth status when page loads
+    checkAuthStatus();
+  </script>
 </body>
 </html>

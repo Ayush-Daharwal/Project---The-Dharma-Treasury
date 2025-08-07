@@ -15,4 +15,5 @@ Features -
 
 # home.html is the main base of this website . ALL other files are connected with it . 
 
-# Here are 7 seperate file for the a
+# Here are 7 seperate file for the 7 seperate feature inside the directory ##Features . 
+
