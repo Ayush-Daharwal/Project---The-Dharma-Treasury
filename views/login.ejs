@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -90,12 +90,23 @@
       margin-top: 1rem;
     }
     .register-link a {
-      color: #d79236;
+      display: inline-block;
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
       text-decoration: none;
-      font-weight: 600;
     }
     .register-link a:hover {
-      text-decoration: underline;
+      background: #b8741d;
+      text-decoration: none;
     }
     .error {
       color: #d32f2f;
@@ -131,63 +142,82 @@
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth">
-      <a href="home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <% if (!isAuthenticated) { %>
+        <a href="/register" class="home-btn" style="margin-left: 1rem;">Register</a>
+      <% } %>
     </div>
   </header>
   <main class="main">
     <span class="login-icon"><i class="fas fa-sign-in-alt"></i></span>
     <h1>Login to VedX</h1>
     <div class="note">"स्वागतं ते"<br>Welcome back</div>
-    <form id="loginForm">
-      <label for="username">Username (Full Name) *</label>
-      <input type="text" id="username" required placeholder="Enter your full name" />
+  <form action="/users/login" method="POST">
+      <% if (typeof errors !== 'undefined') { %>
+        <div style="color: #d32f2f; background-color: #ffebee; border: 1px solid #ffcdd2; padding: 0.75rem; margin-bottom: 1rem; border-radius: 0.25rem;">
+          <% errors.forEach(function(error) { %>
+            <p style="margin: 0;"><%= error.msg %></p>
+          <% }); %>
+        </div>
+      <% } %>
+      
+      <% if (typeof success !== 'undefined') { %>
+        <div style="color: #1b5e20; background-color: #e8f5e9; border: 1px solid #c8e6c9; padding: 0.75rem; margin-bottom: 1rem; border-radius: 0.25rem;">
+          <p style="margin: 0;"><%= success %></p>
+        </div>
+      <% } %>
+      
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required placeholder="Enter your email" value="<%= typeof email !== 'undefined' ? email : '' %>" />
       
       <label for="password">Password *</label>
-      <input type="password" id="password" required placeholder="Enter your password" />
-      
-      <div class="error" id="loginError"></div>
+      <div style="position:relative;">
+        <input type="password" id="password" name="password" required minlength="6" placeholder="Enter your password" style="padding-right:2.5rem;" />
+        <span onclick="togglePassword('password', this)" style="position:absolute;right:0.7rem;top:50%;transform:translateY(-50%);cursor:pointer;">
+          <i class="fa fa-eye-slash"></i>
+        </span>
+      </div>
       
       <button type="submit">Login</button>
     </form>
     <div class="register-link">
-      Don't have an account? <a href="register.html">Register here</a>
+      Don't have an account? <a href="/register">Register here</a>
     </div>
   </main>
   <footer>
     <p>&copy; 2024 Team VedX. All rights reserved.</p>
   </footer>
 
+  <!-- Server-side authentication is now handled by Express sessions -->
   <script>
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Get form values
-      const username = document.getElementById('username').value.trim();
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') {
+        input.type = 'text';
+        el.querySelector('i').classList.remove('fa-eye-slash');
+        el.querySelector('i').classList.add('fa-eye');
+      } else {
+        input.type = 'password';
+        el.querySelector('i').classList.remove('fa-eye');
+        el.querySelector('i').classList.add('fa-eye-slash');
+      }
+    }
+
+    // Client-side validation for email and password
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
-      
-      // Clear previous errors
-      document.getElementById('loginError').textContent = '';
-      
-      // Get users from localStorage
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      
-      // Find user
-      const user = users.find(u => u.name === username);
-      
-      if (!user) {
-        document.getElementById('loginError').textContent = 'User not found. Please check your username or register.';
-        return;
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        e.preventDefault();
+        return false;
       }
-      
-      if (user.password !== password) {
-        document.getElementById('loginError').textContent = 'Incorrect password. Please try again.';
-        return;
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        e.preventDefault();
+        return false;
       }
-      
-      // Login successful
-      localStorage.setItem('currentUser', JSON.stringify(user));
-      alert('Login successful! Welcome back to VedX!');
-      window.location.href = 'home.html';
     });
   </script>
 </body>

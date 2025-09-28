@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trust Transparency Dashboard - Team VedX</title>
+  <title>Volunteer/Seva Registration - Team VedX</title>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('../assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -27,7 +27,7 @@
       color: #8b5c2c;
     }
     .main {
-      max-width: 1000px;
+      max-width: 600px;
       margin: 2rem auto;
       background-color: #fdf1d6;
       padding: 2rem;
@@ -40,52 +40,50 @@
       color: #b8741d;
       margin-bottom: 1.5rem;
     }
-    .dashboard {
+    form {
       display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: center;
-      margin-bottom: 2rem;
+      flex-direction: column;
+      gap: 1.2rem;
     }
-    .stat-card {
-      background: #fff9ed;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px #e3b02233;
-      padding: 1.2rem 2rem;
-      text-align: center;
-      border: 1.5px solid #e3b022;
-      min-width: 220px;
-    }
-    .stat-card h2 {
-      color: #b8741d;
-      margin-bottom: 0.5rem;
-      font-size: 2rem;
-    }
-    .stat-card p {
-      font-size: 1.1rem;
-      color: #4b3515;
-    }
-    .chart {
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto 2rem auto;
-      background: #fff9ed;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px #e3b02233;
-      padding: 1.2rem;
-      border: 1.5px solid #e3b022;
-    }
-    .chart-title {
-      text-align: center;
-      color: #b8741d;
-      margin-bottom: 1rem;
+    label {
       font-weight: 600;
+      color: #8b5c2c;
     }
-    .dashboard-icon {
+    input, select, textarea {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .seva-icon {
       font-size: 2.5rem;
       color: #d79236;
       display: block;
       margin: 0 auto 1rem auto;
+    }
+    .note {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-bottom: 1.5rem;
     }
     footer {
       background-color: #6c4426;
@@ -119,40 +117,38 @@
       box-shadow: 0 4px 12px rgba(215, 146, 54, 0.4);
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth" id="authSection">
-      <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
     </div>
   </header>
   <main class="main">
-    <span class="dashboard-icon"><i class="fas fa-chart-line"></i></span>
-    <h1>Trust Transparency Dashboard</h1>
-    <div class="dashboard">
-      <div class="stat-card">
-        <h2>₹9,80,000</h2>
-        <p>Total Donations</p>
-      </div>
-      <div class="stat-card">
-        <h2>₹7,20,000</h2>
-        <p>Funds Utilized</p>
-      </div>
-      <div class="stat-card">
-        <h2>₹2,60,000</h2>
-        <p>Funds Remaining</p>
-      </div>
-    </div>
-    <div class="chart">
-      <div class="chart-title">Fund Utilization</div>
-      <canvas id="fundChart"></canvas>
-    </div>
-    <div class="chart">
-      <div class="chart-title">Monthly Donations</div>
-      <canvas id="donationChart"></canvas>
-    </div>
+    <span class="seva-icon"><i class="fas fa-hands-helping"></i></span>
+    <h1>Volunteer/Seva Registration</h1>
+    <div class="note">"सेवा परमो धर्मः"<br>Service is the highest duty</div>
+    <form>
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required placeholder="Enter your full name" />
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required placeholder="example@domain.com" />
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" required placeholder="Enter your contact number" />
+      <label for="seva">Type of Seva</label>
+      <select id="seva" required>
+        <option value="">-- Select Seva --</option>
+        <option value="cleaning">Temple Cleaning</option>
+        <option value="annadan">Annadan (Food Service)</option>
+        <option value="puja">Puja Assistance</option>
+        <option value="teaching">Teaching/Workshops</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="message">Message (optional)</label>
+      <textarea id="message" rows="3" placeholder="Your motivation or message..."></textarea>
+      <button type="submit">Register for Seva</button>
+    </form>
   </main>
   <footer>
     <p>&copy; 2024 Team VedX. All rights reserved.</p>
@@ -167,14 +163,14 @@
       if (currentUser) {
         // User is logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
           <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
           <a href="#" onclick="logout()">Logout</a>
         `;
       } else {
         // User is not logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
         `;
       }
     }
@@ -183,42 +179,11 @@
     function logout() {
       localStorage.removeItem('currentUser');
       alert('Logged out successfully!');
-      window.location.href = '../home.html';
+      window.location.href = '/';
     }
     
     // Check auth status when page loads
     checkAuthStatus();
-    
-    // Fund Utilization Pie Chart
-    new Chart(document.getElementById('fundChart'), {
-      type: 'pie',
-      data: {
-        labels: ['Utilized', 'Remaining'],
-        datasets: [{
-          data: [720000, 260000],
-          backgroundColor: ['#d79236', '#e3b022'],
-        }]
-      },
-      options: {
-        plugins: { legend: { position: 'bottom' } }
-      }
-    });
-    // Monthly Donations Bar Chart
-    new Chart(document.getElementById('donationChart'), {
-      type: 'bar',
-      data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
-        datasets: [{
-          label: 'Donations (INR)',
-          data: [120000, 150000, 180000, 250000, 280000],
-          backgroundColor: '#d79236',
-        }]
-      },
-      options: {
-        plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true } }
-      }
-    });
   </script>
 </body>
 </html>

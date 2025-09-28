@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team VedX - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Merriweather', serif;
+    }
+
+    body {
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 178, 41, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, rgba(218, 165, 32, 0.12) 0%, transparent 50%),
+        linear-gradient(135deg, #fef7e3 0%, #fdf2d3 25%, #f9e8b8 50%, #f4dd9a 75%, #efce7c 100%),
+        url('/vedic-pattern.png') repeat;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 50px 50px;
+      background-attachment: fixed, fixed, fixed, fixed, scroll;
+      animation: backgroundShift 20s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% {
+        background-position: 0% 0%, 100% 100%, 50% 50%, 0% 0%, 0% 0%;
+      }
+      25% {
+        background-position: 20% 10%, 80% 90%, 30% 70%, 0% 0%, 10px 10px;
+      }
+      50% {
+        background-position: 40% 20%, 60% 80%, 70% 30%, 0% 0%, 20px 20px;
+      }
+      75% {
+        background-position: 60% 30%, 40% 70%, 90% 10%, 0% 0%, 30px 30px;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 70% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 60%),
+        radial-gradient(circle at 30% 70%, rgba(255, 165, 0, 0.08) 0%, transparent 60%);
+      animation: gentleFloat 15s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.3;
+      }
+      33% {
+        transform: translateY(-10px) rotate(1deg);
+        opacity: 0.5;
+      }
+      66% {
+        transform: translateY(5px) rotate(-1deg);
+        opacity: 0.4;
+      }
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(247, 233, 194, 0.95) 0%, rgba(255, 245, 200, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      box-shadow: 0 2px 20px rgba(255, 165, 0, 0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+
+    .auth a {
+      text-decoration: none;
+      color: #8b5c2c;
+      margin-left: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)),
+        url('/bd.jpg') no-repeat center calc(50% - 1.5in) / cover;
+      height: 400px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      box-shadow: inset 0 0 100px rgba(255, 215, 0, 0.1);
+    }
+
+    .cards-section {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 103, 0, 0.02) 0%, rgba(255, 69, 0, 0.05) 100%);
+      padding: 100px 0 2rem 0;
+      margin-top: -100px;
+      overflow: hidden;
+    }
+
+    .cards-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 103, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(255, 69, 0, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(255, 140, 0, 0.04) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    .hindu-star-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star-8-point {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      opacity: 0.15;
+      animation: gentleRotate 25s linear infinite;
+    }
+
+    .star-8-point:nth-child(1) {
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+      transform: scale(1.2);
+    }
+
+    .star-8-point:nth-child(2) {
+      top: 20%;
+      right: 15%;
+      animation-delay: -8s;
+      transform: scale(0.8);
+    }
+
+    .star-8-point:nth-child(3) {
+      bottom: 30%;
+      left: 20%;
+      animation-delay: -15s;
+      transform: scale(1.5);
+    }
+
+    .star-8-point:nth-child(4) {
+      bottom: 15%;
+      right: 25%;
+      animation-delay: -20s;
+      transform: scale(0.9);
+    }
+
+    .star-8-point:nth-child(5) {
+      top: 50%;
+      left: 50%;
+      animation-delay: -12s;
+      transform: scale(1.1) translateX(-50%) translateY(-50%);
+    }
+
+    @keyframes gentleRotate {
+      0% {
+        transform: rotate(0deg);
+        opacity: 0.1;
+      }
+      25% {
+        opacity: 0.15;
+      }
+      50% {
+        transform: rotate(180deg);
+        opacity: 0.08;
+      }
+      75% {
+        opacity: 0.12;
+      }
+      100% {
+        transform: rotate(360deg);
+        opacity: 0.1;
+      }
+    }
+
+    .lotus-mandala {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      opacity: 0.06;
+      animation: floatAndRotate 30s ease-in-out infinite;
+    }
+
+    .lotus-mandala:nth-child(6) {
+      top: 5%;
+      right: 5%;
+      animation-delay: -5s;
+    }
+
+    .lotus-mandala:nth-child(7) {
+      bottom: 10%;
+      left: 5%;
+      animation-delay: -18s;
+      transform: scale(0.7);
+    }
+
+    @keyframes floatAndRotate {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.06;
+      }
+      25% {
+        transform: translateY(-15px) rotate(90deg);
+        opacity: 0.1;
+      }
+      50% {
+        transform: translateY(-5px) rotate(180deg);
+        opacity: 0.04;
+      }
+      75% {
+        transform: translateY(-20px) rotate(270deg);
+        opacity: 0.08;
+      }
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      z-index: 3;
+      position: relative;
+    }
+
+    .card-container > a:last-child {
+      grid-column: 1 / -1;
+      max-width: 320px;
+      justify-self: center;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(253, 241, 214, 0.95) 0%, rgba(255, 249, 230, 0.9) 100%);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 2rem 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 2px 8px rgba(255, 165, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: #4b3515;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 165, 0, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 8px 16px rgba(255, 165, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      border-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #d79236;
+      display: inline-block;
+      width: auto;
+      height: auto;
+      line-height: 1;
+    }
+
+    .fas {
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background-color: #d79236;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer {
+      background: linear-gradient(135deg, rgba(108, 68, 38, 0.95) 0%, rgba(90, 55, 30, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .auth {
+        margin-top: 0.5rem;
+      }
+
+      .hero {
+        height: 250px;
+      }
+
+      .card i {
+        font-size: 2.5rem;
+      }
+
+      .card h3 {
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth" id="authSection">
+      <% if (isAuthenticated) { %>
+        <a href="/profile" style="display: flex; align-items: center;">
+          <img src="/uploads/profiles/<%= user.profileImage %>" alt="Profile" 
+               style="width: 30px; height: 30px; border-radius: 50%; margin-right: 8px; border: 1px solid #d79236;"
+               onerror="this.src='/uploads/profiles/default-profile.svg'">
+          <span style="color: #8b5c2c;"><%= user.name %></span>
+        </a>
+        <a href="/users/logout" style="margin-left: 15px;">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="hero"></div>
+
+  <div class="cards-section">
+    <div class="hindu-star-pattern">
+      <!-- Traditional 8-pointed Hindu stars in saffron/bhagwa colors -->
+      <svg class="star-8-point" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5 L55 25 L75 20 L60 35 L85 45 L60 55 L75 70 L55 65 L50 85 L45 65 L25 70 L40 55 L15 45 L40 35 L25 20 L45 25 Z" 
+              fill="rgba(255, 103, 0, 0.12)" stroke="rgba(255, 69, 0, 0.08)" stroke-width="1"/>
+      </svg>
+      
+      <svg class="star-8-point" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 8 L54 28 L72 23 L62 38 L82 46 L62 54 L72 69 L54 64 L50 84 L46 64 L28 69 L38 54 L18 46 L38 38 L28 23 L46 28 Z" 
+              fill="rgba(255, 140, 0, 0.1)" stroke="rgba(255, 103, 0, 0.06)" stroke-width="1"/>
+      </svg>
+      
+      <svg class="star-8-point" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 3 L56 23 L78 18 L63 33 L88 43 L63 53 L78 68 L56 63 L50 83 L44 63 L22 68 L37 53 L12 43 L37 33 L22 18 L44 23 Z" 
+              fill="rgba(255, 69, 0, 0.14)" stroke="rgba(255, 103, 0, 0.1)" stroke-width="1"/>
+      </svg>
+      
+      <svg class="star-8-point" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 6 L55 26 L76 21 L61 36 L86 46 L61 56 L76 71 L55 66 L50 86 L45 66 L24 71 L39 56 L14 46 L39 36 L24 21 L45 26 Z" 
+              fill="rgba(255, 103, 0, 0.08)" stroke="rgba(255, 140, 0, 0.05)" stroke-width="1"/>
+      </svg>
+      
+      <svg class="star-8-point" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4 L56 24 L77 19 L62 34 L87 44 L62 54 L77 69 L56 64 L50 84 L44 64 L23 69 L38 54 L13 44 L38 34 L23 19 L44 24 Z" 
+              fill="rgba(255, 140, 0, 0.11)" stroke="rgba(255, 69, 0, 0.07)" stroke-width="1"/>
+      </svg>
+      
+      <!-- Lotus-inspired mandalas -->
+      <svg class="lotus-mandala" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="8" fill="rgba(255, 103, 0, 0.06)"/>
+        <g transform="rotate(0 50 50)">
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(45 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(135 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(225 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(270 50 50)"/>
+          <ellipse cx="50" cy="35" rx="8" ry="15" fill="rgba(255, 69, 0, 0.04)" transform="rotate(315 50 50)"/>
+        </g>
+      </svg>
+      
+      <svg class="lotus-mandala" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="6" fill="rgba(255, 140, 0, 0.05)"/>
+        <g transform="rotate(22.5 50 50)">
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(45 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(135 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(225 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(270 50 50)"/>
+          <ellipse cx="50" cy="38" rx="6" ry="12" fill="rgba(255, 103, 0, 0.03)" transform="rotate(315 50 50)"/>
+        </g>
+      </svg>
+    </div>
+    
+    <div class="card-container">
+    <a href="/donation" class="card">
+      <i class="fas fa-hand-holding-heart"></i>
+      <h3>Donation for Temples</h3>
+      <p>Contribute to preservation and maintenance of temples across India</p>
+      <span class="cta">Donate Now</span>
+    </a>
+
+    <a href="/view-temples" class="card">
+      <i class="fas fa-gopuram"></i>
+      <h3>View Temples</h3>
+      <p>Browse and learn about various temples throughout India</p>
+      <span class="cta">View Temples</span>
+    </a>
+
+    <a href="/library" class="card">
+      <i class="fas fa-book-open"></i>
+      <h3>Library</h3>
+      <p>Explore Indian culture and heritage through Indian-authored books</p>
+      <span class="cta">JNĀNA–KOSHA</span>
+    </a>
+
+    <a href="/travel" class="card">
+      <i class="fas fa-plane"></i>
+      <h3>Travel with Agencies</h3>
+      <p>Plan visits to temples with our partnered travel agents</p>
+      <span class="cta">Explore Yatra</span>
+    </a>
+
+    <a href="/donation-history" class="card">
+      <i class="fas fa-history"></i>
+      <h3>Donation History</h3>
+      <p>View your past donations and contributions</p>
+      <span class="cta">View History</span>
+    </a>
+
+    <a href="/trust-dashboard" class="card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Trust Transparency</h3>
+      <p>Track donation, fund utilization, etc.</p>
+      <span class="cta">Dashboard</span>
+    </a>
+
+    <a href="/volunteer" class="card">
+      <i class="fas fa-hands-helping"></i>
+      <h3>Volunteer or Seva Registration</h3>
+      <p>Sign up to volunteer for temple seva</p>
+      <span class="cta">Join Seva</span>
+    </a>
+  </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
+  </footer>
+
+  <!-- Server-side authentication is now handled by the Express session -->
+  <script>
+    // Add any client-side JavaScript here if needed
+  </script>
+</body>
+</html>

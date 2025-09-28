@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 500px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .register-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    .note {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .login-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .login-link a {
+      color: #d79236;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+    .error {
+      color: #d32f2f;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .home-btn {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(215, 146, 54, 0.3);
+    }
+    .home-btn:hover {
+      background: linear-gradient(90deg, #b8741d 60%, #d79236 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(215, 146, 54, 0.4);
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth">
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <% if (!isAuthenticated) { %>
+        <a href="/login" class="home-btn" style="margin-left: 1rem;">Login</a>
+      <% } %>
+    </div>
+  </header>
+  <main class="main">
+    <span class="register-icon"><i class="fas fa-user-plus"></i></span>
+    <h1>Register with VedX</h1>
+    <div class="note">"आत्मनो मोक्षार्थं जगद्धिताय च"<br>For self-liberation and world welfare</div>
+  <form action="/users/register" method="POST">
+      <% if (typeof errors !== 'undefined') { %>
+        <div style="color: #d32f2f; background-color: #ffebee; border: 1px solid #ffcdd2; padding: 0.75rem; margin-bottom: 1rem; border-radius: 0.25rem;">
+          <% errors.forEach(function(error) { %>
+            <p style="margin: 0;"><%= error.msg %></p>
+          <% }); %>
+        </div>
+      <% } %>
+      
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required placeholder="Enter your full name" value="<%= typeof name !== 'undefined' ? name : '' %>" />
+      
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" placeholder="example@domain.com" value="<%= typeof email !== 'undefined' ? email : '' %>" />
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" required pattern="^[0-9]{10}$" maxlength="10" placeholder="Enter your 10-digit phone number" value="<%= typeof phone !== 'undefined' ? phone : '' %>" />
+
+      <label for="address">Address *</label>
+      <input type="text" id="address" name="address" required placeholder="Enter your address" value="<%= typeof address !== 'undefined' ? address : '' %>" />
+
+      <label for="password">Password *</label>
+      <div style="position:relative;">
+  <input type="password" id="password" name="password" required minlength="6" placeholder="Set a strong password" style="padding-right:2.5rem;" />
+        <span onclick="togglePassword('password', this)" style="position:absolute;right:0.7rem;top:50%;transform:translateY(-50%);cursor:pointer;">
+          <i class="fa fa-eye-slash"></i>
+        </span>
+      </div>
+      <div id="password-strength" style="height:6px;width:100%;background:#eee;border-radius:4px;margin-top:4px;margin-bottom:4px;overflow:hidden;">
+        <div id="password-strength-bar" style="height:100%;width:0%;background:red;transition:width 0.3s,background 0.3s;"></div>
+      </div>
+      <div id="password-hints" style="font-size:0.92em;color:#b8741d;margin-bottom:8px;display:none;">
+        <div id="hint-alpha">At least one letter (a-z or A-Z)</div>
+        <div id="hint-digit">At least one digit (0-9)</div>
+        <div id="hint-special">At least one special character (!@#$...)</div>
+      </div>
+
+      <label for="password2">Confirm Password *</label>
+      <div style="position:relative;">
+        <input type="password" id="password2" name="password2" required minlength="6" placeholder="Confirm your password" style="padding-right:2.5rem;" />
+        <span onclick="togglePassword('password2', this)" style="position:absolute;right:0.7rem;top:50%;transform:translateY(-50%);cursor:pointer;">
+          <i class="fa fa-eye-slash"></i>
+        </span>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+    <div class="login-link">
+      Already have an account? <a href="/login">Login here</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
+  </footer>
+
+  <!-- Server-side authentication is now handled by Express sessions -->
+  <script>
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') {
+        input.type = 'text';
+        el.querySelector('i').classList.remove('fa-eye-slash');
+        el.querySelector('i').classList.add('fa-eye');
+      } else {
+        input.type = 'password';
+        el.querySelector('i').classList.remove('fa-eye');
+        el.querySelector('i').classList.add('fa-eye-slash');
+      }
+    }
+
+    // Password strength logic (3 checks: alpha, digit, special)
+    const passwordInput = document.getElementById('password');
+    const strengthBar = document.getElementById('password-strength-bar');
+    passwordInput.addEventListener('input', function() {
+      const val = passwordInput.value;
+      let score = 0;
+      let showHints = false;
+      // Criteria
+      const hasAlpha = /[A-Za-z]/.test(val);
+      const hasDigit = /[0-9]/.test(val);
+      const hasSpecial = /[^A-Za-z0-9]/.test(val);
+      if (val.length > 0) showHints = true;
+      if (hasAlpha) score++;
+      if (hasDigit) score++;
+      if (hasSpecial) score++;
+      // Progress bar
+      const percent = (score / 3) * 100;
+      strengthBar.style.width = percent + '%';
+      if (score === 1) strengthBar.style.background = 'red';
+      else if (score === 2) strengthBar.style.background = 'orange';
+      else if (score === 3) strengthBar.style.background = 'green';
+      else strengthBar.style.background = 'red';
+      // Show/hide hints
+      const hints = document.getElementById('password-hints');
+      if (val.length > 0 && score < 3) {
+        hints.style.display = 'block';
+        document.getElementById('hint-alpha').style.color = hasAlpha ? 'green' : '#b8741d';
+        document.getElementById('hint-digit').style.color = hasDigit ? 'green' : '#b8741d';
+        document.getElementById('hint-special').style.color = hasSpecial ? 'green' : '#b8741d';
+      } else {
+        hints.style.display = 'none';
+      }
+    });
+    // Always show progress bar, even if empty
+    passwordInput.dispatchEvent(new Event('input'));
+
+    // Client-side validation for phone and email
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const password = document.getElementById('password').value;
+      const password2 = document.getElementById('password2').value;
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      const phonePattern = /^[0-9]{10}$/;
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        e.preventDefault();
+        return false;
+      }
+      if (!phonePattern.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        e.preventDefault();
+        return false;
+      }
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        e.preventDefault();
+        return false;
+      }
+      if (password !== password2) {
+        alert('Passwords do not match.');
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+</body>
+</html>

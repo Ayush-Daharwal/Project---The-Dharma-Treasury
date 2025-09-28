@@ -1,0 +1,33 @@
+{
+  "name": "vedx-website",
+  "version": "1.0.0",
+  "description": "VedX Temple and Cultural Heritage Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-mongodb-session": "^5.0.0",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.18.2",
+    "mongodb": "^6.18.0",
+    "mongoose": "^8.17.1",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "vedic",
+    "temple",
+    "donation",
+    "culture",
+    "heritage"
+  ],
+  "author": "Team VedX",
+  "license": "MIT"
+}

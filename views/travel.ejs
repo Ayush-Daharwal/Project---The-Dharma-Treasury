@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Library - Team VedX</title>
+  <title>Travel with Agencies - Team VedX</title>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('../assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -27,7 +27,7 @@
       color: #8b5c2c;
     }
     .main {
-      max-width: 1000px;
+      max-width: 600px;
       margin: 2rem auto;
       background-color: #fdf1d6;
       padding: 2rem;
@@ -40,58 +40,50 @@
       color: #b8741d;
       margin-bottom: 1.5rem;
     }
-    .categories {
+    form {
       display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
+      flex-direction: column;
+      gap: 1.2rem;
     }
-    .categories button {
-      background: #d79236;
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input, select {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
       color: white;
       border: none;
-      padding: 0.7rem 1.2rem;
+      padding: 0.8rem 1.5rem;
       border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      font-weight: bold;
       cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
       transition: background 0.2s;
     }
-    .categories button:hover {
+    button:hover {
       background: #b8741d;
     }
-    .book-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2rem;
+    .plane-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
     }
-    .book-card {
-      background: #fff9ed;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px #e3b02233;
-      padding: 1.2rem;
+    .note {
       text-align: center;
-      border: 1.5px solid #e3b022;
-    }
-    .book-card img {
-      width: 100%;
-      max-width: 120px;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      border: 2px solid #d79236;
-    }
-    .book-card h3 {
       color: #b8741d;
-      margin-bottom: 0.5rem;
-    }
-    .book-card p {
-      font-size: 0.98rem;
-      color: #4b3515;
-    }
-    .book-card .author {
-      font-size: 0.9rem;
-      color: #8b5c2c;
-      margin-bottom: 0.5rem;
+      font-style: italic;
+      margin-bottom: 1.5rem;
     }
     footer {
       background-color: #6c4426;
@@ -130,39 +122,36 @@
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth" id="authSection">
-      <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
     </div>
   </header>
   <main class="main">
-    <h1><i class="fas fa-book-open"></i> JNĀNA–KOSHA: Indian Heritage Library</h1>
-    <div class="categories">
-      <button>Vedas</button>
-      <button>Epics</button>
-      <button>Philosophy</button>
-      <button>Culture</button>
-      <button>Modern</button>
-    </div>
-    <div class="book-list">
-      <div class="book-card">
-        <img src="../images/rigveda.jpg" alt="Rigveda" />
-        <h3>Rigveda</h3>
-        <div class="author">Sanskrit, Ancient India</div>
-        <p>The oldest of the four Vedas, a collection of hymns and spiritual knowledge.</p>
-      </div>
-      <div class="book-card">
-        <img src="../images/ramayana.jpg" alt="Ramayana" />
-        <h3>Ramayana</h3>
-        <div class="author">Valmiki</div>
-        <p>The epic tale of Lord Rama, Sita, and the triumph of dharma over adharma.</p>
-      </div>
-      <div class="book-card">
-        <img src="../images/bhagavadgita.jpg" alt="Bhagavad Gita" />
-        <h3>Bhagavad Gita</h3>
-        <div class="author">Vyasa</div>
-        <p>The spiritual discourse between Krishna and Arjuna, a guide to life and duty.</p>
-      </div>
-      <!-- Add more books as needed -->
-    </div>
+    <span class="plane-icon"><i class="fas fa-plane"></i></span>
+    <h1>Plan Your Temple Yatra</h1>
+    <div class="note">"यात्रा शुभमस्तु"<br>May your pilgrimage be auspicious!</div>
+    <form>
+      <label for="destination">Select Destination</label>
+      <select id="destination" required>
+        <option value="">-- Select Temple --</option>
+        <option value="rammandir">Ram Mandir, Ayodhya</option>
+        <option value="kedarnath">Kedarnath</option>
+        <option value="somnath">Somnath</option>
+      </select>
+      <label for="date">Travel Date</label>
+      <input type="date" id="date" required />
+      <label for="agency">Preferred Agency</label>
+      <select id="agency">
+        <option value="">-- Select Agency --</option>
+        <option value="vedx">VedX Travels</option>
+        <option value="bharatyatra">Bharat Yatra</option>
+        <option value="templeconnect">Temple Connect</option>
+      </select>
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required placeholder="Enter your full name" />
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" required placeholder="Enter your contact number" />
+      <button type="submit">Plan Yatra</button>
+    </form>
   </main>
   <footer>
     <p>&copy; 2024 Team VedX. All rights reserved.</p>
@@ -177,14 +166,14 @@
       if (currentUser) {
         // User is logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
           <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
           <a href="#" onclick="logout()">Logout</a>
         `;
       } else {
         // User is not logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
         `;
       }
     }
@@ -193,7 +182,7 @@
     function logout() {
       localStorage.removeItem('currentUser');
       alert('Logged out successfully!');
-      window.location.href = '../home.html';
+      window.location.href = '/';
     }
     
     // Check auth status when page loads

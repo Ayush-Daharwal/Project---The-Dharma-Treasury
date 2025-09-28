@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate for Temples - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 600px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input, select, textarea {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px #e3b02233;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .temple-icon {
+      font-size: 2.5rem;
+      color: #d79236;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+    .blessing {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    footer {
+      background-color: #6c4426;
+      color: #fff5e8;
+      padding: 1rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: #fff5e8;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .home-btn {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(215, 146, 54, 0.3);
+    }
+    .home-btn:hover {
+      background: linear-gradient(90deg, #b8741d 60%, #d79236 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(215, 146, 54, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TEAM VedX</div>
+    <div class="auth" id="authSection">
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <% if (isAuthenticated) { %>
+        <a href="/profile" style="display: flex; align-items: center; margin-left: 15px;">
+          <img src="/uploads/profiles/<%= user.profileImage %>" alt="Profile" 
+               style="width: 30px; height: 30px; border-radius: 50%; margin-right: 8px; border: 1px solid #d79236;"
+               onerror="this.src='/uploads/profiles/default-profile.svg'">
+          <span style="color: #8b5c2c;"><%= user.name %></span>
+        </a>
+      <% } %>
+    </div>
+  </header>
+  <main class="main">
+    <span class="temple-icon"><i class="fas fa-hand-holding-heart"></i></span>
+    <h1>Donate for Temples</h1>
+    <div class="blessing">"दानं धर्मस्य लक्षणम्"<br>Charity is the mark of Dharma</div>
+    <form action="/donation" method="POST">
+      <% if (typeof errors !== 'undefined') { %>
+        <div style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 0.75rem; margin-bottom: 1rem; border-radius: 0.25rem;">
+          <% errors.forEach(function(error) { %>
+            <p style="margin: 0;"><%= error.msg %></p>
+          <% }); %>
+        </div>
+      <% } %>
+      
+      <label for="temple">Choose Temple</label>
+      <select id="temple" name="temple" required>
+        <option value="">-- Select Temple --</option>
+        <option value="Ram Mandir, Ayodhya">Ram Mandir, Ayodhya</option>
+        <option value="Kedarnath Temple">Kedarnath</option>
+        <option value="Somnath Temple">Somnath</option>
+        <option value="Kashi Vishwanath">Kashi Vishwanath</option>
+        <option value="Badrinath Temple">Badrinath</option>
+        <option value="Jagannath Puri">Jagannath Puri</option>
+        <option value="Tirupati Balaji">Tirupati Balaji</option>
+      </select>
+      
+      <% if (isAuthenticated) { %>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" value="<%= user.name %>" readonly style="background-color: #f9f2e0;" />
+        
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" value="<%= user.email %>" readonly style="background-color: #f9f2e0;" />
+        
+        <!-- Hidden field to store user ID -->
+        <input type="hidden" name="userId" value="<%= user.id %>" />
+      <% } else { %>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name" value="<%= typeof name !== 'undefined' ? name : '' %>" />
+        
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="example@domain.com" value="<%= typeof email !== 'undefined' ? email : '' %>" />
+        
+        <div style="color: #856404; background-color: #fff3cd; border: 1px solid #ffeeba; padding: 0.75rem; margin: 1rem 0; border-radius: 0.25rem;">
+          <p style="margin: 0;"><i class="fas fa-info-circle"></i> Login to track your donations and access your donation history.</p>
+        </div>
+      <% } %>
+      
+      <label for="amount">Donation Amount (INR)</label>
+      <input type="number" id="amount" name="amount" required placeholder="Enter amount" min="1" value="<%= typeof amount !== 'undefined' ? amount : '' %>" />
+      
+      <label for="message">Message (optional)</label>
+      <textarea id="message" name="message" rows="3" placeholder="Your blessings or message..."><%= typeof message !== 'undefined' ? message : '' %></textarea>
+      
+      <button type="submit">Donate Now</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2024 Team VedX. All rights reserved.</p>
+  </footer>
+
+  <!-- Server-side authentication is now handled by the Express session -->
+  <script>
+    // Add any client-side JavaScript here if needed
+  </script>
+</body>
+</html>

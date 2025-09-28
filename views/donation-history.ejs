@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('../assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -110,75 +110,60 @@
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth" id="authSection">
-      <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <% if (isAuthenticated) { %>
+        <a href="/profile" style="margin-left: 1rem; display: flex; align-items: center;">
+          <img src="<%= user.profileImage %>" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; margin-right: 8px;">
+          <%= user.name %>
+        </a>
+        <a href="/logout" style="margin-left: 1rem;">Logout</a>
+      <% } else { %>
+        <a href="/login" style="margin-left: 1rem;">Login</a>
+        <a href="/register" style="margin-left: 1rem;">Register</a>
+      <% } %>
     </div>
   </header>
   <main class="main">
     <span class="history-icon"><i class="fas fa-history"></i></span>
     <h1>Donation History</h1>
-    <table>
-      <tr>
-        <th>Date</th>
-        <th>Temple</th>
-        <th>Amount (INR)</th>
-        <th>Message</th>
-      </tr>
-      <tr>
-        <td>2024-05-01</td>
-        <td>Ram Mandir, Ayodhya</td>
-        <td>5000</td>
-        <td>Jai Shri Ram!</td>
-      </tr>
-      <tr>
-        <td>2024-04-15</td>
-        <td>Kedarnath</td>
-        <td>2500</td>
-        <td>Har Har Mahadev!</td>
-      </tr>
-      <tr>
-        <td>2024-03-10</td>
-        <td>Somnath</td>
-        <td>1500</td>
-        <td>Om Namah Shivaya</td>
-      </tr>
-      <!-- More rows as needed -->
-    </table>
-    <div class="no-history">For more details, please login to your account.</div>
+    <% if (isAuthenticated) { %>
+      <% if (donations && donations.length > 0) { %>
+        <table>
+          <tr>
+            <th>Date</th>
+            <th>Temple</th>
+            <th>Amount (INR)</th>
+            <th>Message</th>
+          </tr>
+          <% donations.forEach(function(donation) { %>
+            <tr>
+              <td><%= new Date(donation.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) %></td>
+              <td><%= donation.temple %></td>
+              <td>₹<%= donation.amount.toLocaleString('en-IN') %></td>
+              <td><%= donation.message || '-' %></td>
+            </tr>
+          <% }); %>
+        </table>
+      <% } else { %>
+        <div class="no-history">
+          <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+          You haven't made any donations yet. <a href="/donation" style="color: #d79236; text-decoration: underline;">Make your first donation</a>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="no-history">
+        <i class="fas fa-lock" style="margin-right: 8px;"></i>
+        Please <a href="/login" style="color: #d79236; text-decoration: underline;">login</a> to view your donation history
+      </div>
+    <% } %>
   </main>
   <footer>
     <p>&copy; 2024 Team VedX. All rights reserved.</p>
   </footer>
 
+  <!-- Server-side authentication is now handled by Express sessions -->
   <script>
-    // Check if user is logged in
-    function checkAuthStatus() {
-      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-      const authSection = document.getElementById('authSection');
-      
-      if (currentUser) {
-        // User is logged in
-        authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
-          <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
-          <a href="#" onclick="logout()">Logout</a>
-        `;
-      } else {
-        // User is not logged in
-        authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
-        `;
-      }
-    }
-    
-    // Logout function
-    function logout() {
-      localStorage.removeItem('currentUser');
-      alert('Logged out successfully!');
-      window.location.href = '../home.html';
-    }
-    
-    // Check auth status when page loads
-    checkAuthStatus();
+    // Add any client-side JavaScript here if needed
   </script>
 </body>
 </html>

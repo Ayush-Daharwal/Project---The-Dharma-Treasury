@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donate for Temples - Team VedX</title>
+  <title>View Temples - Team VedX</title>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     body {
-      background: url('../assets/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
       font-family: 'Merriweather', serif;
       min-height: 100vh;
       margin: 0;
@@ -27,7 +27,7 @@
       color: #8b5c2c;
     }
     .main {
-      max-width: 600px;
+      max-width: 1100px;
       margin: 2rem auto;
       background-color: #fdf1d6;
       padding: 2rem;
@@ -40,50 +40,57 @@
       color: #b8741d;
       margin-bottom: 1.5rem;
     }
-    form {
+    .search-bar {
       display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
+      justify-content: center;
+      margin-bottom: 2rem;
     }
-    label {
-      font-weight: 600;
-      color: #8b5c2c;
-    }
-    input, select, textarea {
+    .search-bar input {
+      width: 300px;
       padding: 0.7rem;
-      border-radius: 8px;
+      border-radius: 8px 0 0 8px;
       border: 1px solid #d79236;
       font-size: 1rem;
       background: #fff9ed;
       font-family: 'Merriweather', serif;
     }
-    button {
-      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+    .search-bar button {
+      padding: 0.7rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      border: 1px solid #d79236;
+      background: #d79236;
       color: white;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      font-size: 1.1rem;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 1rem;
-      box-shadow: 0 2px 8px #e3b02233;
-      transition: background 0.2s;
+      font-size: 1rem;
     }
-    button:hover {
-      background: #b8741d;
+    .temple-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
     }
-    .temple-icon {
-      font-size: 2.5rem;
-      color: #d79236;
-      display: block;
-      margin: 0 auto 1rem auto;
-    }
-    .blessing {
+    .temple-card {
+      background: #fff9ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px #e3b02233;
+      padding: 1.2rem;
       text-align: center;
+      border: 1.5px solid #e3b022;
+    }
+    .temple-card img {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 2px solid #d79236;
+    }
+    .temple-card h3 {
       color: #b8741d;
-      font-style: italic;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .temple-card p {
+      font-size: 0.98rem;
+      color: #4b3515;
     }
     footer {
       background-color: #6c4426;
@@ -122,31 +129,33 @@
   <header>
     <div class="logo">TEAM VedX</div>
     <div class="auth" id="authSection">
-      <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
     </div>
   </header>
   <main class="main">
-    <span class="temple-icon"><i class="fas fa-hand-holding-heart"></i></span>
-    <h1>Donate for Temples</h1>
-    <div class="blessing">"दानं धर्मस्य लक्षणम्"<br>Charity is the mark of Dharma</div>
-    <form>
-      <label for="temple">Choose Temple</label>
-      <select id="temple" required>
-        <option value="">-- Select Temple --</option>
-        <option value="rammandir">Ram Mandir, Ayodhya</option>
-        <option value="kedarnath">Kedarnath</option>
-        <option value="somnath">Somnath</option>
-      </select>
-      <label for="name">Your Name</label>
-      <input type="text" id="name" required placeholder="Enter your full name" />
-      <label for="email">Email Address</label>
-      <input type="email" id="email" required placeholder="example@domain.com" />
-      <label for="amount">Donation Amount (INR)</label>
-      <input type="number" id="amount" required placeholder="Enter amount" min="1" />
-      <label for="message">Message (optional)</label>
-      <textarea id="message" rows="3" placeholder="Your blessings or message..."></textarea>
-      <button type="submit">Donate Now</button>
-    </form>
+    <h1><i class="fas fa-gopuram"></i> Temples of India</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Search temples..." id="templeSearch" />
+      <button onclick="alert('Search functionality coming soon!')"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="temple-list">
+      <div class="temple-card">
+        <img src="../images/rammandir.jpg" alt="Ram Mandir, Ayodhya" />
+        <h3>Ram Mandir, Ayodhya</h3>
+        <p>The birthplace of Lord Rama, a grand temple of devotion and history.</p>
+      </div>
+      <div class="temple-card">
+        <img src="../images/kedarnath.jpg" alt="Kedarnath" />
+        <h3>Kedarnath</h3>
+        <p>One of the holiest shrines dedicated to Lord Shiva, nestled in the Himalayas.</p>
+      </div>
+      <div class="temple-card">
+        <img src="../images/somnath.jpg" alt="Somnath" />
+        <h3>Somnath</h3>
+        <p>The eternal shrine, first among the twelve Jyotirlinga shrines of Shiva.</p>
+      </div>
+      <!-- Add more temples as needed -->
+    </div>
   </main>
   <footer>
     <p>&copy; 2024 Team VedX. All rights reserved.</p>
@@ -161,14 +170,14 @@
       if (currentUser) {
         // User is logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
           <span style="color: #8b5c2c; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
           <a href="#" onclick="logout()">Logout</a>
         `;
       } else {
         // User is not logged in
         authSection.innerHTML = `
-          <a href="../home.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+          <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
         `;
       }
     }
@@ -177,7 +186,7 @@
     function logout() {
       localStorage.removeItem('currentUser');
       alert('Logged out successfully!');
-      window.location.href = '../home.html';
+      window.location.href = '/';
     }
     
     // Check auth status when page loads

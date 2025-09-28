@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile - Team VedX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: url('/vedic-pattern.png') repeat, linear-gradient(to bottom, #fdf6e3, #fce4b6);
+      font-family: 'Merriweather', serif;
+      min-height: 100vh;
+      margin: 0;
+      color: #4b3515;
+    }
+    header {
+      background-color: #f7e9c2;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #8b5c2c;
+    }
+    .main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background-color: #fdf1d6;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      border: 2px solid #e3b022;
+    }
+    h1 {
+      text-align: center;
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+    }
+    .profile-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .profile-sidebar {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .profile-content {
+      flex: 2;
+      min-width: 300px;
+    }
+    .profile-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e3b022;
+      margin-bottom: 1rem;
+    }
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #8b5c2c;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .profile-email {
+      color: #b8741d;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .profile-action-btn {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    .profile-action-btn:hover {
+      background: #b8741d;
+    }
+    .profile-section {
+      margin-bottom: 2rem;
+    }
+    .profile-section h2 {
+      color: #8b5c2c;
+      border-bottom: 1px solid #e3b02244;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .profile-info {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .profile-info-label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    .profile-info-value {
+      color: #4b3515;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    label {
+      font-weight: 600;
+      color: #8b5c2c;
+    }
+    input, textarea {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d79236;
+      font-size: 1rem;
+      background: #fff9ed;
+      font-family: 'Merriweather', serif;
+    }
+    button {
+      background: linear-gradient(90deg, #d79236 60%, #e3b022 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      align-self: flex-start;
+    }
+    button:hover {
+      background: #b8741d;
+    }
+    .alert {
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+      border-radius: 0.25rem;
+    }
+    .alert-success {
+      color: #155724;
+      background-color: #d4edda;
+      border-color: #c3e6cb;
+    }
+    .alert-danger {
+      color: #721c24;
+      background-color: #f8d7da;
+      border-color: #f5c6cb;
+    }
+    .donation-history {
+      margin-top: 2rem;
+    }
+    .donation-history h3 {
+      color: #8b5c2c;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff9ed;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.7rem;
+      border-bottom: 1px solid #e3b02244;
+      text-align: left;
+    }
+    th {
+      background: #e3b022;
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .no-donations {
+      text-align: center;
+      color: #b8741d;
+      font-style: italic;
+      padding: 1rem;
+    }
+    .upload-form {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+    .file-input-wrapper input[type=file] {
+      font-size: 100px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .file-input-btn {
+      background: #8b5c2c;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .file-name {
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Team VedX</div>
+    <nav>
+      <a href="/" style="text-decoration: none; color: #8b5c2c; margin-right: 1rem;">Home</a>
+    </nav>
+  </header>
+
+  <div class="main">
+    <h1>My Profile</h1>
+
+    <% if (typeof successMessage !== 'undefined') { %>
+      <div class="alert alert-success">
+        <%= successMessage %>
+      </div>
+    <% } %>
+
+    <% if (typeof errorMessage !== 'undefined') { %>
+      <div class="alert alert-danger">
+        <%= errorMessage %>
+      </div>
+    <% } %>
+
+    <div class="profile-container">
+      <div class="profile-sidebar">
+        <img src="/uploads/profiles/<%= user.profileImage %>" alt="Profile Picture" class="profile-image" onerror="this.src='/uploads/profiles/default-profile.png'">
+        <div class="profile-name"><%= user.name %></div>
+        <div class="profile-email"><%= user.email %></div>
+        
+        <div class="profile-actions">
+          <a href="/" class="profile-action-btn">Dashboard</a>
+          <a href="/donation" class="profile-action-btn">Make Donation</a>
+          <a href="/donation/history" class="profile-action-btn">Donation History</a>
+          <form action="/users/logout" method="get" style="margin:0;">
+            <button type="submit" class="profile-action-btn" style="width:100%;text-align:left;">Logout</button>
+          </form>
+        </div>
+
+        <div class="upload-form">
+          <form action="/users/profile/update-picture" method="POST" enctype="multipart/form-data">
+            <div class="file-input-wrapper">
+              <button class="file-input-btn" type="button">Change Profile Picture</button>
+              <input type="file" name="profileImage" id="profileImage" accept="image/*">
+            </div>
+            <span class="file-name" id="file-name"></span>
+            <button type="submit" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.9rem;">Upload</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <div class="profile-section">
+          <h2>Personal Information</h2>
+          <div class="profile-info">
+            <div class="profile-info-label">Name:</div>
+            <div class="profile-info-value"><%= user.name %></div>
+            
+            <div class="profile-info-label">Email:</div>
+            <div class="profile-info-value"><%= user.email %></div>
+            
+            <div class="profile-info-label">Phone:</div>
+            <div class="profile-info-value"><%= user.phone %></div>
+            
+            <div class="profile-info-label">Address:</div>
+            <div class="profile-info-value"><%= user.address %></div>
+            
+            <div class="profile-info-label">Joined:</div>
+            <div class="profile-info-value"><%= new Date(user.registerDate).toLocaleDateString() %></div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h2>Update Profile</h2>
+          <form action="/users/profile/update" method="POST">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" value="<%= user.name %>" required>
+            </div>
+            
+            <div>
+              <label for="phone">Phone</label>
+              <input type="text" id="phone" name="phone" value="<%= user.phone %>" required>
+            </div>
+            
+            <div>
+              <label for="address">Address</label>
+              <textarea id="address" name="address" rows="3" required><%= user.address %></textarea>
+            </div>
+            
+            <button type="submit">Update Profile</button>
+          </form>
+        </div>
+
+        <div class="donation-history">
+          <h2>Recent Donations</h2>
+          
+          <% if (typeof donations !== 'undefined' && donations.length > 0) { %>
+            <table>
+              <thead>
+                <tr>
+                  <th>Temple</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% donations.slice(0, 5).forEach(donation => { %>
+                  <tr>
+                    <td><%= donation.temple %></td>
+                    <td>₹<%= donation.amount.toFixed(2) %></td>
+                    <td><%= new Date(donation.date).toLocaleDateString() %></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+            <div style="text-align: right; margin-top: 0.5rem;">
+              <a href="/donation/history" style="color: #d79236; text-decoration: none;">View All Donations</a>
+            </div>
+          <% } else { %>
+            <div class="no-donations">You haven't made any donations yet.</div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Display selected filename
+    document.getElementById('profileImage').addEventListener('change', function() {
+      const fileName = this.files[0] ? this.files[0].name : '';
+      document.getElementById('file-name').textContent = fileName;
+    });
+  </script>
+</body>
+</html>
